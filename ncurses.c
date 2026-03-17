@@ -33,7 +33,7 @@ int le_ncurses_windows;
 int le_ncurses_panels;
 #endif
 
-static void ncurses_destruct_window(zend_rsrc_list_entry *rsrc TSRMLS_DC)
+static void ncurses_destruct_window(zend_resource *rsrc)
 {
 	WINDOW **pwin = (WINDOW **)rsrc->ptr;
 
@@ -42,7 +42,7 @@ static void ncurses_destruct_window(zend_rsrc_list_entry *rsrc TSRMLS_DC)
 }
 
 #if HAVE_NCURSES_PANEL
-static void ncurses_destruct_panel(zend_rsrc_list_entry *rsrc TSRMLS_DC)
+static void ncurses_destruct_panel(zend_resource *rsrc)
 {
 	PANEL **ppanel = (PANEL **)rsrc->ptr;
 

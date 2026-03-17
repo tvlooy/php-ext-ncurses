@@ -55,19 +55,10 @@ ZEND_BEGIN_MODULE_GLOBALS(ncurses)
 	int	  registered_constants;
 ZEND_END_MODULE_GLOBALS(ncurses)
 
-/* In every function that needs to use variables in php_ncurses_globals,
-   do call NCURSES_LS_FETCH(); after declaring other variables used by
-   that function, and always refer to them as NCURSES_G(variable).
-   You are encouraged to rename these macros something shorter, see
-   examples in any other php module directory.
-*/
-
 #ifdef ZTS
 #define NCURSES_G(v) TSRMG(ncurses_globals_id, zend_ncurses_globals *, v)
-#define NCURSES_LS_FETCH() zend_ncurses_globals *ncurses_globals = ts_resource(ncurses_globals_id)
 #else
 #define NCURSES_G(v) (ncurses_globals.v)
-#define NCURSES_LS_FETCH()
 #endif
 
 ZEND_EXTERN_MODULE_GLOBALS(ncurses)
